@@ -84,7 +84,7 @@ export default function BabyShowerPage() {
             number: '03',
             title: 'Recibe el link de SU invitación',
             description:
-              'Con el nombre de tu bebé y tu foto, tal cual quedaría, para que la veas y la enseñes antes de decidir.',
+              'Tu muestra terminada en 24 horas. Nos mandas la foto por WhatsApp y en menos de 24 horas ves tu invitación terminada, antes de pagar un peso.',
           },
         ]}
         garantiaExtra="Garantía Invitamx: primero ves la invitación de tu baby shower, ya con el nombre de tu bebé. Si la muestra no te convence, no pagas un solo peso — sin anticipo y sin compromiso."

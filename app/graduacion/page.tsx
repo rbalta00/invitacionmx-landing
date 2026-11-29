@@ -84,7 +84,7 @@ export default function GraduacionPage() {
             number: '03',
             title: 'Recibe el link de TU invitación',
             description:
-              'Con tu nombre y tu foto, tal cual quedaría, para que la veas y la enseñes antes de decidir.',
+              'Tu muestra terminada en 24 horas. Nos mandas la foto por WhatsApp y en menos de 24 horas ves tu invitación terminada, antes de pagar un peso.',
           },
         ]}
         garantiaExtra="Garantía Invitamx: primero ves tu invitación de graduación, ya con tu nombre y tu foto. Si la muestra no te convence, no pagas un solo peso — sin anticipo y sin compromiso."

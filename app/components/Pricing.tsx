@@ -40,6 +40,15 @@ export default function Pricing({ contexto }: PricingProps = {}) {
         }}>
           Elige tu Plan
         </h2>
+        <p style={{
+          textAlign: 'center',
+          fontSize: '16px',
+          fontWeight: 500,
+          color: 'var(--accent)',
+          margin: '-2rem 0 3rem',
+        }}>
+          Tu muestra terminada en 24 horas
+        </p>
         <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',

@@ -30,7 +30,7 @@ const PASOS_DEFAULT: PasoMuestra[] = [
     number: '03',
     title: 'Recibe el link de SU invitación',
     description:
-      'Con su nombre y su foto, tal cual quedaría, para que la veas y la enseñes en casa antes de decidir.',
+      'Tu muestra terminada en 24 horas. Nos mandas la foto por WhatsApp y en menos de 24 horas ves tu invitación terminada, antes de pagar un peso.',
   },
 ];
 

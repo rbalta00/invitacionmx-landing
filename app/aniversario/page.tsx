@@ -88,7 +88,7 @@ export default function AniversarioPage() {
             number: '03',
             title: 'Recibe el link de SU invitación',
             description:
-              'Con sus nombres y su foto, tal cual quedaría, para que la vean y la enseñen en casa antes de decidir.',
+              'Tu muestra terminada en 24 horas. Nos mandas la foto por WhatsApp y en menos de 24 horas ves tu invitación terminada, antes de pagar un peso.',
           },
         ]}
         garantiaExtra="Garantía Invitamx: primero ven la invitación de su aniversario, ya con sus nombres y su foto. Si la muestra no les convence, no pagan un solo peso — sin anticipo y sin compromiso."
