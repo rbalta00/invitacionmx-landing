@@ -64,7 +64,7 @@ export const PLANES: Plan[] = [
     ],
     addOn:
       'Complementos a la carta: pases digitales por familia +$150 MXN (hasta 10 familias, +$20 MXN por familia extra), ' +
-      'una sección suelta (padres y padrinos, o mesa de regalos) +$99 MXN cada una, descarga en PDF +$99 MXN.',
+      'una sección suelta (padres y padrinos, o mesa de regalos) +$99 MXN cada una, descarga en PDF +$99 MXN, versión en inglés +$99 MXN.',
   },
   {
     id: 'estandar',
@@ -86,8 +86,8 @@ export const PLANES: Plan[] = [
       'Mesa de regalos y datos bancarios',
     ],
     addOn:
-      'Complementos a la carta: pases digitales por familia +$180 MXN (hasta 20 familias, +$20 MXN por familia extra), ' +
-      'descarga en PDF +$99 MXN.',
+      'Pases digitales incluidos sin costo (hasta 20 familias, +$20 MXN por familia extra). ' +
+      'Complementos a la carta: descarga en PDF +$99 MXN, versión en inglés +$99 MXN.',
   },
   {
     id: 'premium',
