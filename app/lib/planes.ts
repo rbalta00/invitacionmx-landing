@@ -44,6 +44,7 @@ export const PLANES: Plan[] = [
       '14 temas a elegir',
       'Música personalizada',
       'Link compartible por WhatsApp',
+      'Versión en inglés disponible (+$99)',
     ],
     seccionesTitulo: 'Incluye estas 13 secciones:',
     secciones: [
@@ -76,6 +77,8 @@ export const PLANES: Plan[] = [
       '14 temas a elegir',
       'Música personalizada',
       'Link compartible por WhatsApp',
+      'Lista final de confirmados por WhatsApp',
+      'Versión en inglés disponible (+$99)',
     ],
     seccionesTitulo: 'Todo lo del Básico, más:',
     secciones: [
@@ -97,6 +100,8 @@ export const PLANES: Plan[] = [
       'Música personalizada',
       'Pases y PDF incluidos sin costo extra',
       'Conteo de aperturas: ve desde tu link cuántas veces abrieron tu invitación',
+      'Versión en inglés incluida',
+      'Recordatorios a tus invitados por WhatsApp',
     ],
     seccionesTitulo: 'Todo lo del Estándar, más:',
     secciones: [
