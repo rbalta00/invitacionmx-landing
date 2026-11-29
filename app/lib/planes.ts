@@ -44,6 +44,7 @@ export const PLANES: Plan[] = [
       '14 temas a elegir',
       'Música personalizada',
       'Link compartible por WhatsApp',
+      'Versión en inglés disponible (+$99)',
     ],
     seccionesTitulo: 'Incluye estas 13 secciones:',
     secciones: [
@@ -63,7 +64,7 @@ export const PLANES: Plan[] = [
     ],
     addOn:
       'Complementos a la carta: pases digitales por familia +$150 MXN (hasta 10 familias, +$20 MXN por familia extra), ' +
-      'una sección suelta (padres y padrinos, o mesa de regalos) +$99 MXN cada una, descarga en PDF +$99 MXN.',
+      'una sección suelta (padres y padrinos, o mesa de regalos) +$99 MXN cada una, descarga en PDF +$99 MXN, versión en inglés +$99 MXN.',
   },
   {
     id: 'estandar',
@@ -76,6 +77,8 @@ export const PLANES: Plan[] = [
       '14 temas a elegir',
       'Música personalizada',
       'Link compartible por WhatsApp',
+      'Lista final de confirmados por WhatsApp',
+      'Versión en inglés disponible (+$99)',
     ],
     seccionesTitulo: 'Todo lo del Básico, más:',
     secciones: [
@@ -83,8 +86,8 @@ export const PLANES: Plan[] = [
       'Mesa de regalos y datos bancarios',
     ],
     addOn:
-      'Complementos a la carta: pases digitales por familia +$180 MXN (hasta 20 familias, +$20 MXN por familia extra), ' +
-      'descarga en PDF +$99 MXN.',
+      'Pases digitales incluidos sin costo (hasta 20 familias, +$20 MXN por familia extra). ' +
+      'Complementos a la carta: descarga en PDF +$99 MXN, versión en inglés +$99 MXN.',
   },
   {
     id: 'premium',
@@ -97,6 +100,8 @@ export const PLANES: Plan[] = [
       'Música personalizada',
       'Pases y PDF incluidos sin costo extra',
       'Conteo de aperturas: ve desde tu link cuántas veces abrieron tu invitación',
+      'Versión en inglés incluida',
+      'Recordatorios a tus invitados por WhatsApp',
     ],
     seccionesTitulo: 'Todo lo del Estándar, más:',
     secciones: [
