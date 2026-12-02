@@ -87,6 +87,13 @@ export default function TerminosPage() {
           usarlas; tratándose de menores de edad, declaras ser su madre, padre o tutor, o contar
           con su autorización.
         </p>
+        <p style={{ fontSize: '14px', lineHeight: 1.7 }}>
+          InvitaMX podrá retirar de una invitación cualquier fotografía o contenido ofensivo,
+          engañoso o contrario a la ley, y pausar la invitación mientras se resuelve; hacerlo no
+          genera reembolso del trabajo ya realizado. Las fotografías que nos entregas se usan
+          únicamente en tu invitación: nunca las usaremos en anuncios, demos o en el catálogo sin
+          tu autorización por escrito.
+        </p>
 
         <h2 style={{ fontSize: '20px', marginTop: '2rem', marginBottom: '0.75rem', color: 'var(--primary-dark)' }}>
           8. Pases y control de acceso
