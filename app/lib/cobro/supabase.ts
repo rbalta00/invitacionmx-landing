@@ -4,10 +4,10 @@ import { requireEnv } from './config';
 
 export interface InvitacionCobro {
   id: string;
-  plan: unknown;
+  paquete: unknown;
   precio_total: number | string | null;
   precio_pagado: number | string | null;
-  estatus: string | null;
+  estado: string | null;
 }
 
 interface SbConfig {
@@ -15,7 +15,7 @@ interface SbConfig {
   key: string;
 }
 
-function sbConfig(): SbConfig {
+export function sbConfig(): SbConfig {
   return {
     url: requireEnv('SUPABASE_URL').replace(/\/+$/, ''),
     key: requireEnv('SUPABASE_SERVICE_ROLE_KEY'),
@@ -29,7 +29,7 @@ export class SupabaseError extends Error {
   }
 }
 
-async function sbFetch(
+export async function sbFetch(
   cfg: SbConfig,
   path: string,
   init: RequestInit & { prefer?: string } = {},
@@ -62,7 +62,7 @@ async function sbFetch(
 export async function obtenerInvitacion(invitacionId: string): Promise<InvitacionCobro | null> {
   const cfg = sbConfig();
   const q = new URLSearchParams({
-    select: 'id,plan,precio_total,precio_pagado,estatus',
+    select: 'id,paquete,precio_total,precio_pagado,estado',
     id: `eq.${invitacionId}`,
     limit: '1',
   });
@@ -118,7 +118,7 @@ export async function actualizarPagadoSiNoCambio(params: {
     params.precioPagadoEsperado === null ? 'is.null' : `eq.${params.precioPagadoEsperado}`,
   );
   const body: Record<string, unknown> = { precio_pagado: params.nuevoPrecioPagado };
-  if (params.nuevoEstatus) body.estatus = params.nuevoEstatus;
+  if (params.nuevoEstatus) body.estado = params.nuevoEstatus;
 
   const rows = (await sbFetch(cfg, `invitaciones?${q.toString()}`, {
     method: 'PATCH',

@@ -4,7 +4,7 @@
 //  2. Consulta el pago por id en la API de Mercado Pago (no confía en el cuerpo).
 //  3. Si está "approved" y no existe ya un abono con nota "Mercado Pago <id>", registra el abono,
 //     suma el monto a invitaciones.precio_pagado y, si cubre el anticipo del plan, marca
-//     estatus = "anticipo_pagado".
+//     estado = "anticipo_pagado".
 // Códigos: 200 = procesado o ignorado (MP no reintenta); 401 firma inválida;
 // 422/409/5xx = MP reintenta (idempotencia protege de duplicados).
 import { NextResponse } from 'next/server';
@@ -126,7 +126,7 @@ export async function POST(req: Request) {
 
     const pagadoAntes = inv.precio_pagado === null ? null : Number(inv.precio_pagado);
     const nuevoPagado = (pagadoAntes ?? 0) + monto;
-    const plan = normalizarPlan(inv.plan);
+    const plan = normalizarPlan(inv.paquete);
     const cubreAnticipo = plan !== null && nuevoPagado >= ANTICIPO_POR_PLAN[plan];
 
     let actualizado: boolean;

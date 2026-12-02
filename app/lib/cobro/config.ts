@@ -48,8 +48,12 @@ export function normalizarPlan(raw: unknown): PlanCodigo | null {
     .replace(/[̀-ͯ]/g, '')
     .trim()
     .toLowerCase();
-  if (limpio === 'basico' || limpio === 'estandar' || limpio === 'premium') {
-    return limpio;
-  }
-  return null;
+  // Llaves de `paquete` en la base: basico ($299), premium ($499 = Estándar), deluxe ($799 = Premium).
+  // Se mapean a los códigos internos de ANTICIPO_POR_PLAN (estandar/premium).
+  const PAQUETE_A_PLAN = new Map<string, PlanCodigo>([
+    ['basico', 'basico'],
+    ['premium', 'estandar'],
+    ['deluxe', 'premium'],
+  ]);
+  return PAQUETE_A_PLAN.get(limpio) ?? null;
 }

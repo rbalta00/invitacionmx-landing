@@ -62,7 +62,7 @@ export async function POST(req: Request) {
     const inv = await obtenerInvitacion(invitacionId);
     if (!inv) return error(404, 'Invitación no encontrada.');
 
-    const plan = normalizarPlan(inv.plan);
+    const plan = normalizarPlan(inv.paquete);
     if (!plan) return error(422, 'La invitación no tiene un plan válido (Básico, Estándar o Premium).');
 
     const pagado = Number(inv.precio_pagado ?? 0);
