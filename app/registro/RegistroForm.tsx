@@ -35,12 +35,13 @@ export default function RegistroForm({ eventoBloqueado, eventos }: Props) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ evento, tema, paquete, nombre, whatsapp, fecha: fecha || null }),
       });
-      const data = (await res.json().catch(() => ({}))) as { codigo?: string; error?: string };
+      const data = (await res.json().catch(() => ({}))) as { codigo?: string; link_datos?: string; error?: string };
       if (!res.ok || !data.codigo) {
         setMensaje(data.error ?? 'No se pudo completar el registro. Intenta de nuevo.');
         return;
       }
-      window.location.href = `/registro/gracias?codigo=${encodeURIComponent(data.codigo)}`;
+      // Entrada directa al formulario de datos de la clienta; si la API no trae link, respaldo a la página de gracias.
+      window.location.href = data.link_datos || `/registro/gracias?codigo=${encodeURIComponent(data.codigo)}`;
     } catch {
       setMensaje('Sin conexión con el servidor. Intenta de nuevo.');
     } finally {
