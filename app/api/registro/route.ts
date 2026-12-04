@@ -5,10 +5,11 @@
 import { NextResponse } from 'next/server';
 import { ConfigError } from '../../lib/cobro/config';
 import { SupabaseError } from '../../lib/cobro/supabase';
-import { esEventoClave, esPaqueteLlave, EventoClave, PAQUETES, PaqueteLlave } from '../../lib/registro/eventos';
+import { esEventoClave, esPaqueteLlave, EventoClave, nombreEvento, PAQUETES, PaqueteLlave } from '../../lib/registro/eventos';
 import { generarCodigoBase } from '../../lib/registro/codigo';
 import { temaValido } from '../../lib/registro/temas';
 import { codigoExiste, crearInvitacionRegistro, ESTADO_REGISTRO } from '../../lib/registro/invitaciones';
+import { avisarRegistroTelegram } from '../../lib/registro/telegram';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -99,7 +100,18 @@ export async function POST(req: Request) {
       },
     });
 
-    return NextResponse.json({ codigo, link_datos: `${GENERADOR}/datos/${codigo}` });
+    const linkDatos = `${GENERADOR}/datos/${codigo}`;
+
+    // Aviso al admin por Telegram (mejor esfuerzo: nunca lanza ni bloquea el registro).
+    await avisarRegistroTelegram({
+      nombre,
+      eventoNombre: nombreEvento(evento),
+      paqueteNombre: PAQUETES.find((p) => p.llave === paquete)!.nombre,
+      whatsapp,
+      linkDatos,
+    });
+
+    return NextResponse.json({ codigo, link_datos: linkDatos });
   } catch (err) {
     if (err instanceof ConfigError) return error(503, err.message);
     if (err instanceof SupabaseError) {
