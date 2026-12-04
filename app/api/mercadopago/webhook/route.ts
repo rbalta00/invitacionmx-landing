@@ -135,7 +135,7 @@ export async function POST(req: Request) {
         invitacionId: ref.invitacionId,
         precioPagadoEsperado: pagadoAntes,
         nuevoPrecioPagado: nuevoPagado,
-        nuevoEstatus: cubreAnticipo ? 'anticipo_pagado' : undefined,
+        nuevoEstado: cubreAnticipo ? 'anticipo_pagado' : undefined,
       });
     } catch (err) {
       // Compensación: sin actualizar la invitación, el abono no debe quedar suelto.

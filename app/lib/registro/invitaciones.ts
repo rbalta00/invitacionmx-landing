@@ -1,7 +1,9 @@
 // Alta de invitaciones desde /registro (solo servidor). Reutiliza sbConfig/sbFetch de cobro/supabase.
-// Tabla `invitaciones`, columnas reales: `estado` (texto libre con valores documentados), `paquete`
-// (basico | premium | deluxe), `precio_total`, `precio_pagado`, `tema_elegido`, `telefono_whatsapp`,
-// `link_invitacion`, `datos_completos` (JSON con codigoCorto), `cliente_id`.
+// Tabla `invitaciones` (verificada contra el esquema real del proyecto Supabase "invita"):
+// `estado` (texto libre: cotizacion, anticipo_pagado, ...), `precio_total`, `precio_pagado`,
+// `tema_elegido`, `telefono_whatsapp`, `link_invitacion`, `datos_completos` (JSON con codigoCorto
+// y paquete), `cliente_id`. NO existe columna `paquete` ni `estatus`: el paquete vive en
+// datos_completos.paquete (basico | premium | deluxe; premium = Estándar).
 import { sbConfig, sbFetch } from '../cobro/supabase';
 
 export const ESTADO_REGISTRO = 'cotizacion';
@@ -34,10 +36,15 @@ export async function crearInvitacionRegistro(row: Record<string, unknown>): Pro
 export async function buscarInvitacionPorCodigo(codigo: string): Promise<InvitacionPorCodigo | null> {
   const cfg = sbConfig();
   const q = new URLSearchParams({
-    select: 'id,paquete,estado,precio_pagado',
+    select: 'id,datos_completos,estado,precio_pagado',
     'datos_completos->>codigoCorto': `eq.${codigo}`,
     limit: '1',
   });
-  const rows = (await sbFetch(cfg, `invitaciones?${q.toString()}`)) as InvitacionPorCodigo[] | null;
-  return rows?.[0] ?? null;
+  const rows = (await sbFetch(cfg, `invitaciones?${q.toString()}`)) as Array<
+    Omit<InvitacionPorCodigo, 'paquete'> & { datos_completos: { paquete?: unknown } | null }
+  > | null;
+  const row = rows?.[0];
+  if (!row) return null;
+  const { datos_completos, ...resto } = row;
+  return { ...resto, paquete: datos_completos?.paquete ?? null };
 }

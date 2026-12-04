@@ -85,7 +85,6 @@ export async function POST(req: Request) {
       telefono_whatsapp: whatsapp,
       link_invitacion: `${GENERADOR}/v/${codigo}`,
       estado: ESTADO_REGISTRO,
-      paquete,
       precio_total: precio,
       precio_pagado: 0,
       cliente_id: null,

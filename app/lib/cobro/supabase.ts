@@ -58,16 +58,24 @@ export async function sbFetch(
   return res.json().catch(() => null);
 }
 
-/** Lee una invitación por id (solo lectura). Devuelve null si no existe. */
+/**
+ * Lee una invitación por id (solo lectura). Devuelve null si no existe.
+ * `paquete` no es columna de `invitaciones`: se toma de datos_completos.paquete.
+ */
 export async function obtenerInvitacion(invitacionId: string): Promise<InvitacionCobro | null> {
   const cfg = sbConfig();
   const q = new URLSearchParams({
-    select: 'id,paquete,precio_total,precio_pagado,estado',
+    select: 'id,datos_completos,precio_total,precio_pagado,estado',
     id: `eq.${invitacionId}`,
     limit: '1',
   });
-  const rows = (await sbFetch(cfg, `invitaciones?${q.toString()}`)) as InvitacionCobro[] | null;
-  return rows?.[0] ?? null;
+  const rows = (await sbFetch(cfg, `invitaciones?${q.toString()}`)) as Array<
+    Omit<InvitacionCobro, 'paquete'> & { datos_completos: { paquete?: unknown } | null }
+  > | null;
+  const row = rows?.[0];
+  if (!row) return null;
+  const { datos_completos, ...resto } = row;
+  return { ...resto, paquete: datos_completos?.paquete ?? null };
 }
 
 /** ¿Ya existe un abono registrado para este pago de Mercado Pago? (idempotencia) */
@@ -101,7 +109,7 @@ export async function eliminarAbono(abonoId: unknown): Promise<void> {
 }
 
 /**
- * Actualiza precio_pagado (y opcionalmente estatus) SOLO si el valor actual sigue siendo
+ * Actualiza precio_pagado (y opcionalmente `estado`) SOLO si el valor actual sigue siendo
  * `precioPagadoEsperado`. Es un control optimista: si otro proceso lo cambió, devuelve false
  * y no se sobrescribe nada.
  */
@@ -109,7 +117,7 @@ export async function actualizarPagadoSiNoCambio(params: {
   invitacionId: string;
   precioPagadoEsperado: number | null;
   nuevoPrecioPagado: number;
-  nuevoEstatus?: string;
+  nuevoEstado?: string;
 }): Promise<boolean> {
   const cfg = sbConfig();
   const q = new URLSearchParams({ id: `eq.${params.invitacionId}` });
@@ -118,7 +126,7 @@ export async function actualizarPagadoSiNoCambio(params: {
     params.precioPagadoEsperado === null ? 'is.null' : `eq.${params.precioPagadoEsperado}`,
   );
   const body: Record<string, unknown> = { precio_pagado: params.nuevoPrecioPagado };
-  if (params.nuevoEstatus) body.estado = params.nuevoEstatus;
+  if (params.nuevoEstado) body.estado = params.nuevoEstado;
 
   const rows = (await sbFetch(cfg, `invitaciones?${q.toString()}`, {
     method: 'PATCH',
