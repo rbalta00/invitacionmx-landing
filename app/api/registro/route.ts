@@ -95,6 +95,7 @@ export async function POST(req: Request) {
         paquete,
         whatsappConfirmacion: whatsapp,
         evento,
+        tipoEvento: evento,
         tema,
         fecha,
       },
