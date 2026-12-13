@@ -29,9 +29,9 @@ export default function Home() {
       <Themes />
       <HechaATuEstilo />
       <WhyUs />
+      <Testimonios />
       <Features />
       <HowItWorks />
-      <Testimonios />
       <Pricing />
       <FAQ />
       <FinalCTA />

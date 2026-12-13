@@ -39,10 +39,12 @@ app/
 └── globals.css          # CSS variables + base styles
 ```
 
-No hay componente de Testimonios -- se quitó a propósito (sin
-testimonios de clientes reales/verificados todavía, ver
-`ventas/registro-anuncios.txt`). No reintroducir testimonios
-inventados.
+`Testimonios.tsx` (entre «¿Por Qué Invitamx?» y «Lo que Incluye») hoy
+muestra 3 testimonios de MUESTRA, marcados como ejemplo en la propia
+página (`ES_MUESTRA`) y en un comentario del componente, porque aún no
+hay testimonios de clientes reales/verificados (ver
+`ventas/registro-anuncios.txt`). Reemplazarlos por reales antes de
+promocionar; no inventar testimonios fuera de esa muestra marcada.
 
 El número real de temas (14 + "Personalizado") vive en
 `administradorinvitamx/src/data.ts`, no en este repo -- `Themes.tsx`
